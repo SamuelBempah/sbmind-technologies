@@ -21,6 +21,7 @@ import DeadDeckPrivacyPolicy from './pages/DeadDeckPrivacyPolicy';
 import DeadDeckDeleteAccount from './pages/DeadDeckDeleteAccount';
 import DeadDeckLogin from './pages/DeadDeckLogin';
 import DeadDeckAdmin from './pages/DeadDeckAdmin';
+import TroskiPrivacyPolicy from './pages/TroskiPrivacyPolicy';
 const CookieCard = () => {
   const [isCookieAccepted, setIsCookieAccepted] = useState(localStorage.getItem('cookieAccepted') === 'true');
   const [showCookie, setShowCookie] = useState(false);
@@ -247,6 +248,14 @@ function App() {
       if (!document.querySelector('meta[name="description"]')) {
         document.head.appendChild(metaDescription);
       }
+    } else if (location.pathname === '/troski-simulator/privacy-policy') {
+      document.title = 'Troski Simulator Privacy Policy | SBMind Technologies';
+      const metaDescription = document.querySelector('meta[name="description"]') || document.createElement('meta');
+      metaDescription.setAttribute('name', 'description');
+      metaDescription.setAttribute('content', 'Read the Privacy Policy for the Troski Simulator game by SBMind Technologies.');
+      if (!document.querySelector('meta[name="description"]')) {
+        document.head.appendChild(metaDescription);
+      }
     } else if (location.pathname === '/deaddeck/privacy-policy') {
       document.title = 'Dead Deck Privacy Policy | SBMind Technologies';
       const metaDescription = document.querySelector('meta[name="description"]') || document.createElement('meta');
@@ -300,6 +309,7 @@ function App() {
         <Route path="/about-company" element={<AboutCompany />} />
         <Route path="/ag-manual/privacy-policy" element={<AgManualPrivacyPolicy />} />
         <Route path="/veltoq/privacy-policy" element={<VeltoqPrivacyPolicy />} />
+        <Route path="/troski-simulator/privacy-policy" element={<TroskiPrivacyPolicy />} />
         <Route path="/deaddeck/privacy-policy" element={<DeadDeckPrivacyPolicy />} />
         <Route path="/deaddeck/delete-account" element={<DeadDeckDeleteAccount />} />
         <Route path="/deaddeck/login" element={<DeadDeckLogin />} />
