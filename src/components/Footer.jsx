@@ -15,6 +15,12 @@ const Footer = () => {
         {/* Links */}
         <div className="flex gap-4">
           <a
+            href="https://troskisimulator.sbmindtechnologies.com/"
+            className="text-sm font-light hover:underline text-center md:text-right"
+          >
+            Troski Simulator
+          </a>
+          <a
             href="/about-company"
             className="text-sm font-light hover:underline text-center md:text-right"
           >
