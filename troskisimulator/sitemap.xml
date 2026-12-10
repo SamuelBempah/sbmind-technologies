@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://troskisimulator.sbmindtechnologies.com/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://troskisimulator.sbmindtechnologies.com/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
     <image:image><image:loc>https://troskisimulator.sbmindtechnologies.com/img/og-v2.jpg</image:loc><image:title>Troski Simulator</image:title><image:caption>Troski Simulator, an open-world tro tro driving game set in Gold Coast City, Ghana</image:caption></image:image>
     <image:image><image:loc>https://troskisimulator.sbmindtechnologies.com/gallery/view/sunrise-shift.webp</image:loc><image:title>Sunrise Shift - Troski Simulator</image:title><image:caption>Sunrise Shift: First fare of the day. The troski rolls out as the sun comes up over the village.</image:caption></image:image>
     <image:image><image:loc>https://troskisimulator.sbmindtechnologies.com/downloads/troski-simulator-sunrise-shift-4k.jpg</image:loc><image:title>Sunrise Shift - Troski Simulator 4K wallpaper</image:title><image:caption>Sunrise Shift: First fare of the day. The troski rolls out as the sun comes up over the village.</image:caption></image:image>
@@ -34,5 +34,7 @@
     <image:image><image:loc>https://troskisimulator.sbmindtechnologies.com/downloads/troski-simulator-mausoleum-4k.jpg</image:loc><image:title>The Mausoleum - Troski Simulator 4K wallpaper</image:title><image:caption>The Mausoleum: The Memorial Park mausoleum standing over the lawn.</image:caption></image:image>
     <image:image><image:loc>https://troskisimulator.sbmindtechnologies.com/gallery/view/umbrella-street.webp</image:loc><image:title>Umbrella Street - Troski Simulator</image:title><image:caption>Umbrella Street: A high corner view of the stalls with the road traffic rolling past.</image:caption></image:image>
     <image:image><image:loc>https://troskisimulator.sbmindtechnologies.com/downloads/troski-simulator-umbrella-street-4k.jpg</image:loc><image:title>Umbrella Street - Troski Simulator 4K wallpaper</image:title><image:caption>Umbrella Street: A high corner view of the stalls with the road traffic rolling past.</image:caption></image:image>
+    <video:video><video:thumbnail_loc>https://troskisimulator.sbmindtechnologies.com/media/trailer-poster.jpg</video:thumbnail_loc><video:title>Troski Simulator official trailer</video:title><video:description>Official Troski Simulator trailer: the tro tro driving game set in Gold Coast City, Ghana, coming to Android on 1 January 2027.</video:description><video:content_loc>https://troskisimulator.sbmindtechnologies.com/media/troski-simulator-trailer.mp4</video:content_loc><video:duration>40</video:duration></video:video>
+    <image:image><image:loc>https://troskisimulator.sbmindtechnologies.com/media/troski-simulator-brochure.jpg</image:loc></image:image>
   </url>
 </urlset>

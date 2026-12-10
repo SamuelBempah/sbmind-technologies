@@ -11,22 +11,19 @@ const FeaturedGame = () => {
         </p>
 
         <div className="relative grid overflow-hidden rounded-3xl border border-white/10 bg-[#0d0d12] md:grid-cols-2">
-          {/* Picture */}
-          <a
-            href={GAME_URL}
-            className="group relative block min-h-[260px] overflow-hidden md:min-h-[420px]"
-            aria-label="Visit the Troski Simulator website"
-          >
-            <img
-              src="/img/troski-simulator-hero.webp"
-              alt="Black Star Square in Gold Coast City, from Troski Simulator"
-              width="1400"
-              height="788"
-              loading="lazy"
-              className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#0d0d12]" />
-          </a>
+          {/* Trailer */}
+          <div className="flex items-center bg-black">
+            <video
+              className="aspect-video w-full"
+              controls
+              playsInline
+              preload="none"
+              poster="/img/troski-simulator-trailer-poster.jpg"
+              aria-label="Troski Simulator official trailer"
+            >
+              <source src="/videos/troski-simulator-trailer.mp4" type="video/mp4" />
+            </video>
+          </div>
 
           {/* Text */}
           <div className="flex flex-col justify-center gap-5 p-6 sm:p-10 md:p-12">
@@ -36,6 +33,9 @@ const FeaturedGame = () => {
             <p className="font-circular-web text-base leading-relaxed text-blue-50/80 sm:text-lg">
               Our open-world tro tro driving game for Android, set in Gold Coast City, Ghana.
               Pick up passengers, haul cargo, beat the checkpoints and own the road. Made by SBMind Interactive.
+            </p>
+            <p className="font-general text-sm font-semibold uppercase text-yellow-300">
+              Releasing on Android 1 January 2027
             </p>
             <ul className="flex flex-wrap gap-2 text-xs text-blue-50/90">
               <li className="rounded-full border border-white/15 px-3 py-1">Open world</li>
