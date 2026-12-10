@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Troski Simulator Admin Panel</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root { --gold:#fdd117; --ink:#12110e; --panel:#1b1d21; --line:#32353c; --cream:#f5f0e1; --muted:#9a9da6; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:#0d0e11; color:var(--cream); font:16px/1.45 system-ui, Segoe UI, Roboto, Arial, sans-serif; display:flex; align-items:flex-start; justify-content:center; padding:32px 16px; }
+  main { width:100%; max-width:560px; }
+  .flag { height:6px; border-radius:6px 6px 0 0; background:linear-gradient(90deg,#ce1126 33%,var(--gold) 33% 66%,#006b3f 66%); }
+  .card { background:var(--panel); border:1px solid var(--line); border-top:0; border-radius:0 0 16px 16px; padding:28px; }
+  h1 { margin:0 0 4px; font-size:24px; font-style:italic; text-transform:uppercase; letter-spacing:.5px; }
+  h1 span { color:var(--gold); }
+  p.sub { margin:0 0 20px; color:var(--muted); }
+  label { display:block; margin:16px 0 6px; font-size:12px; font-weight:700; letter-spacing:1.2px; color:var(--muted); text-transform:uppercase; }
+  input, textarea { width:100%; background:#101114; color:var(--cream); border:1px solid var(--line); border-radius:10px; padding:12px 14px; font:inherit; }
+  input:focus, textarea:focus { outline:2px solid var(--gold); border-color:transparent; }
+  textarea { min-height:130px; resize:vertical; }
+  small { display:block; margin-top:6px; color:var(--muted); }
+  button { width:100%; margin-top:22px; border:0; border-radius:10px; padding:15px; background:var(--gold); color:var(--ink); font:800 italic 18px/1 system-ui, Arial, sans-serif; text-transform:uppercase; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:wait; }
+  button.ghost { background:transparent; color:var(--muted); border:1px solid var(--line); font-size:14px; margin-top:10px; padding:12px; }
+  #msg { min-height:22px; margin:14px 0 0; font-weight:600; }
+  #msg.bad { color:#ff7b72; } #msg.good { color:#3fd68a; }
+  .now { display:inline-block; background:#00a054; color:#fff; border-radius:999px; padding:5px 14px; font-weight:800; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="flag"></div>
+  <div class="card">
+    <h1>Troski Simulator <span>Admin Panel</span></h1>
+
+    <form id="login">
+      <p class="sub">Enter your admin password.</p>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+    </form>
+
+    <form id="edit" hidden>
+      <p class="sub">Version players are told about: <span class="now" id="now"></span></p>
+      <label for="version">New version number</label>
+      <input id="version" inputmode="decimal" required placeholder="2.5">
+      <small>Phones with a lower version than this see the update popup.</small>
+      <label for="title">Headline</label>
+      <input id="title" maxlength="60" placeholder="New trips, new towns">
+      <label for="url">Download link</label>
+      <input id="url" placeholder="https://play.google.com/store/apps/details?id=...">
+      <small>Where UPDATE NOW takes the player. Leave empty for the Google Play page.</small>
+      <label for="notes">What's new (one per line, up to 5)</label>
+      <textarea id="notes"></textarea>
+      <button type="submit">Publish to players</button>
+      <button type="button" class="ghost" id="out">Sign out</button>
+    </form>
+
+    <p id="msg" role="status"></p>
+  </div>
+</main>
+<script>
+(function () {
+  var password = '';
+  var $ = function (id) { return document.getElementById(id); };
+  function say(text, good) { $('msg').textContent = text; $('msg').className = good ? 'good' : 'bad'; }
+  function call(body) {
+    body.password = password;
+    return fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'Server error ' + r.status); return j; }); });
+  }
+  function show(rel) {
+    $('now').textContent = rel.version;
+    $('version').value = rel.version; $('title').value = rel.title || ''; $('url').value = rel.url || '';
+    $('notes').value = (rel.notes || []).join('\n');
+    $('login').hidden = true; $('edit').hidden = false;
+  }
+  function busy(form, on) { form.querySelector('button[type=submit]').disabled = on; }
+  $('login').addEventListener('submit', function (e) {
+    e.preventDefault(); password = $('password').value; busy(this, true); say('', true); var f = this;
+    call({ action: 'check' }).then(function (j) { $('password').value = ''; show(j.release); }).catch(function (x) { say(x.message); }).then(function () { busy(f, false); });
+  });
+  $('edit').addEventListener('submit', function (e) {
+    e.preventDefault(); var f = this;
+    var release = { version: $('version').value, title: $('title').value, url: $('url').value, notes: $('notes').value.split('\n') };
+    if (!window.confirm('Tell players that version ' + release.version.trim() + ' is out?')) return;
+    busy(f, true); say('', true);
+    call({ action: 'save', release: release }).then(function (j) { show(j.release); say('Published. Phones see it within about a minute.', true); }).catch(function (x) { say(x.message); }).then(function () { busy(f, false); });
+  });
+  $('out').addEventListener('click', function () { password = ''; $('edit').hidden = true; $('login').hidden = false; say('', true); });
+})();
+</script>
+</body>
+</html>
