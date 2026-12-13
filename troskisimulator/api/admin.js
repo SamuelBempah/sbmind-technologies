@@ -1,6 +1,6 @@
 // The admin panel's only door. The password is the ADMIN_PASSWORD environment variable set in Vercel; it is never in this code.
 const crypto = require('crypto');
-const { read, write, clean } = require('./_release');
+const { read, write, clean, savePicture, dropPicture } = require('./_release');
 
 const hash = (v) => crypto.createHash('sha256').update(String(v)).digest();
 
@@ -22,7 +22,13 @@ module.exports = async (req, res) => {
   const { release, error } = clean(body.release);
   if (error) return res.status(400).json({ error });
   try {
+    const before = (await read()).image;
+    if (body.picture) {
+      release.image = await savePicture(body.picture);
+      if (!release.image) return res.status(400).json({ error: 'That picture could not be used. Try another one.' });
+    }
     await write(release);
+    if (before && before !== release.image) await dropPicture(before);
   } catch (e) {
     console.error('release write:', e.message);
     return res.status(500).json({ error: 'Could not save. Is a public Blob store connected to this Vercel project?' });

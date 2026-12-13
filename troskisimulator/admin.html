@@ -27,6 +27,9 @@
   #msg { min-height:22px; margin:14px 0 0; font-weight:600; }
   #msg.bad { color:#ff7b72; } #msg.good { color:#3fd68a; }
   .now { display:inline-block; background:#00a054; color:#fff; border-radius:999px; padding:5px 14px; font-weight:800; }
+  #shot { position:relative; aspect-ratio:960/270; overflow:hidden; border-radius:10px; margin-bottom:10px; }
+  #shot img { width:100%; height:100%; object-fit:cover; display:block; }
+  #shot::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 20%, #131418); }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -50,6 +53,11 @@
       <small>Phones with a lower version than this see the update popup.</small>
       <label for="title">Headline</label>
       <input id="title" maxlength="60" placeholder="New trips, new towns">
+      <label for="picture">Popup picture (optional)</label>
+      <div id="shot" hidden><img id="preview" alt="The picture players will see"></div>
+      <input id="picture" type="file" accept="image/*">
+      <small>Shown across the top of the update popup, fading into it. A wide picture works best; keep faces in the middle. Without one the game shows its own picture.</small>
+      <button type="button" class="ghost" id="nopic" hidden>Use the game's own picture</button>
       <label for="url">Download link</label>
       <input id="url" placeholder="https://play.google.com/store/apps/details?id=...">
       <small>Where UPDATE NOW takes the player. Leave empty for the Google Play page.</small>
@@ -64,7 +72,7 @@
 </main>
 <script>
 (function () {
-  var password = '';
+  var password = '', image = '', picture = '';          // the stored picture's address; a newly picked one waiting to be published
   var $ = function (id) { return document.getElementById(id); };
   function say(text, good) { $('msg').textContent = text; $('msg').className = good ? 'good' : 'bad'; }
   function call(body) {
@@ -77,7 +85,26 @@
     $('version').value = rel.version; $('title').value = rel.title || ''; $('url').value = rel.url || '';
     $('notes').value = (rel.notes || []).join('\n');
     $('login').hidden = true; $('edit').hidden = false;
+    image = rel.image || ''; picture = ''; $('picture').value = ''; paint();
   }
+  function paint() {
+    var src = picture || image;
+    $('shot').hidden = !src; $('nopic').hidden = !src; if (src) $('preview').src = src; else $('preview').removeAttribute('src');
+  }
+  // shrunk in the browser before it is sent: at most 1280 wide, as a JPEG
+  $('picture').addEventListener('change', function () {
+    var file = this.files[0]; if (!file) return;
+    var img = new Image(), src = URL.createObjectURL(file);
+    img.onload = function () {
+      var k = Math.min(1, 1280 / img.width, 1280 / img.height), cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      var g = cv.getContext('2d'); g.fillStyle = '#131418'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+      picture = cv.toDataURL('image/jpeg', 0.85); URL.revokeObjectURL(src); paint(); say('', true);
+    };
+    img.onerror = function () { URL.revokeObjectURL(src); say('That file is not a picture this browser can read.'); };
+    img.src = src;
+  });
+  $('nopic').addEventListener('click', function () { image = ''; picture = ''; $('picture').value = ''; paint(); });
   function busy(form, on) { form.querySelector('button[type=submit]').disabled = on; }
   $('login').addEventListener('submit', function (e) {
     e.preventDefault(); password = $('password').value; busy(this, true); say('', true); var f = this;
@@ -85,10 +112,10 @@
   });
   $('edit').addEventListener('submit', function (e) {
     e.preventDefault(); var f = this;
-    var release = { version: $('version').value, title: $('title').value, url: $('url').value, notes: $('notes').value.split('\n') };
+    var release = { version: $('version').value, title: $('title').value, url: $('url').value, notes: $('notes').value.split('\n'), image: image };
     if (!window.confirm('Tell players that version ' + release.version.trim() + ' is out?')) return;
     busy(f, true); say('', true);
-    call({ action: 'save', release: release }).then(function (j) { show(j.release); say('Published. Phones see it within about a minute.', true); }).catch(function (x) { say(x.message); }).then(function () { busy(f, false); });
+    call({ action: 'save', release: release, picture: picture }).then(function (j) { show(j.release); say('Published. Phones see it within about a minute.', true); }).catch(function (x) { say(x.message); }).then(function () { busy(f, false); });
   });
   $('out').addEventListener('click', function () { password = ''; $('edit').hidden = true; $('login').hidden = false; say('', true); });
 })();

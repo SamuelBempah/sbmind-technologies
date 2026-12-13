@@ -1,5 +1,5 @@
 // The game's "latest version" record. Kept in Vercel Blob so the admin panel can change it without a redeploy.
-const { put, head } = require('@vercel/blob');
+const { put, head, del } = require('@vercel/blob');
 
 const NAME = 'troski/release.json';
 const DEFAULT = {
@@ -28,7 +28,22 @@ async function write(release) {
   });
 }
 
-// Returns { release } or { error }. Only these four fields are ever stored.
+// The optional picture on the game's update popup. Only JPEGs we stored ourselves are ever handed to the game.
+const PICTURE = /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/troski\/update-\d+\.jpg$/;
+
+async function savePicture(dataUrl) {
+  const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/]+={0,2})$/.exec(String(dataUrl));
+  const bytes = m && Buffer.from(m[1], 'base64');
+  if (!bytes || bytes.length > 1500000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return null;
+  const blob = await put('troski/update-' + Date.now() + '.jpg', bytes, { access: 'public', addRandomSuffix: false, contentType: 'image/jpeg' });
+  return blob.url;
+}
+
+async function dropPicture(url) {
+  if (PICTURE.test(String(url || ''))) await del(url).catch((e) => console.warn('old picture:', e.message));
+}
+
+// Returns { release } or { error }. Only these five fields are ever stored.
 function clean(input) {
   const s = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
   const version = s(input && input.version, 20);
@@ -36,7 +51,8 @@ function clean(input) {
   if (!/^\d{1,4}(\.\d{1,4}){1,3}$/.test(version)) return { error: 'Version must look like 2.4 or 2.4.1' };
   if (url && !/^(https:\/\/|market:\/\/)\S+$/.test(url)) return { error: 'The download link must start with https:// or market://' };
   const notes = (Array.isArray(input.notes) ? input.notes : []).map((n) => s(n, 90)).filter(Boolean).slice(0, 5);
-  return { release: { version, title: s(input.title, 60), url, notes } };
+  const image = PICTURE.test(s(input.image, 300)) ? s(input.image, 300) : '';
+  return { release: { version, title: s(input.title, 60), url, notes, image } };
 }
 
-module.exports = { read, write, clean };
+module.exports = { read, write, clean, savePicture, dropPicture };
