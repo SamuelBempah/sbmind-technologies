@@ -23,6 +23,7 @@ import DeadDeckDeleteAccount from './pages/DeadDeckDeleteAccount';
 import DeadDeckLogin from './pages/DeadDeckLogin';
 import DeadDeckAdmin from './pages/DeadDeckAdmin';
 import TroskiPrivacyPolicy from './pages/TroskiPrivacyPolicy';
+import TroskiSimulator from './pages/TroskiSimulator';
 const CookieCard = () => {
   const [isCookieAccepted, setIsCookieAccepted] = useState(localStorage.getItem('cookieAccepted') === 'true');
   const [showCookie, setShowCookie] = useState(false);
@@ -249,6 +250,9 @@ function App() {
       if (!document.querySelector('meta[name="description"]')) {
         document.head.appendChild(metaDescription);
       }
+    } else if (location.pathname === '/troski-simulator') {
+      // the Troski Simulator page sets its own title, description and structured data with Helmet; drop the home page's tags that would clash
+      document.querySelectorAll('link[rel="canonical"]:not([data-rh]), meta[property^="og:"]:not([data-rh]), meta[name^="twitter:"]:not([data-rh])').forEach((el) => el.remove());
     } else if (location.pathname === '/troski-simulator/privacy-policy') {
       document.title = 'Troski Simulator Privacy Policy | SBMind Technologies';
       const metaDescription = document.querySelector('meta[name="description"]') || document.createElement('meta');
@@ -311,6 +315,7 @@ function App() {
         <Route path="/about-company" element={<AboutCompany />} />
         <Route path="/ag-manual/privacy-policy" element={<AgManualPrivacyPolicy />} />
         <Route path="/veltoq/privacy-policy" element={<VeltoqPrivacyPolicy />} />
+        <Route path="/troski-simulator" element={<><TroskiSimulator /><Footer /></>} />
         <Route path="/troski-simulator/privacy-policy" element={<TroskiPrivacyPolicy />} />
         <Route path="/deaddeck/privacy-policy" element={<DeadDeckPrivacyPolicy />} />
         <Route path="/deaddeck/delete-account" element={<DeadDeckDeleteAccount />} />

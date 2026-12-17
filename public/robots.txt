@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /pay-invoice
+Disallow: /deaddeck/admin
+Disallow: /deaddeck/login
+Disallow: /troski-simulator/admin
+
+User-agent: Googlebot-Image
+Allow: /
+
+Sitemap: https://www.sbmindtechnologies.com/sitemap.xml

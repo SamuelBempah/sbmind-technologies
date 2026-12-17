@@ -8,7 +8,7 @@
     "dev:full": "concurrently \"npm run server\" \"npm run dev\"",
     "server": "node server.js",
     "server:dev": "nodemon server.js",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "start": "NODE_ENV=production node server.js"

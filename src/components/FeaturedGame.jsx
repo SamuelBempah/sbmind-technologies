@@ -1,6 +1,6 @@
 import { TiLocationArrow } from "react-icons/ti";
 
-const GAME_URL = "https://troskisimulator.sbmindtechnologies.com/";
+const GAME_URL = "/troski-simulator";
 
 const FeaturedGame = () => {
   return (

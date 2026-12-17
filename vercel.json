@@ -1,8 +1,16 @@
 {
   "rewrites": [
+    { "source": "/troski-simulator/version.json", "destination": "/api/troski-version" },
+    { "source": "/troski-simulator/admin", "destination": "/troski-assets/admin.html" },
+    { "source": "/:path*", "destination": "/index.html" }
+  ],
+  "headers": [
     {
-      "source": "/:path*",
-      "destination": "/index.html"
+      "source": "/troski-assets/admin.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
     }
   ]
 }
