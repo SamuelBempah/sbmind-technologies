@@ -290,7 +290,7 @@ export default function TroskiSimulator() {
             {FAQ.map((f) => (<article key={f.q}><h3>{f.q}</h3><p>{f.a}</p></article>))}
           </div>
           <p className="ts-links">
-            <a href="/troski-simulator/privacy-policy">Troski Simulator privacy policy</a> · <a href="/">SBMind Technologies</a> · <a href="/support">Support</a>
+            <a href="/news/troski-simulator-reveal-expo-namibia">News: the reveal expo</a> · <a href="/troski-simulator/privacy-policy">Troski Simulator privacy policy</a> · <a href="/">SBMind Technologies</a> · <a href="/support">Support</a>
           </p>
         </div>
       </section>

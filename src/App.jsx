@@ -9,6 +9,9 @@ import FeaturedGame from './components/FeaturedGame';
 import Story from './components/Story';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import News from './pages/News';
+import NewsArticle from './pages/NewsArticle';
+import { useParams } from 'react-router';
 import ClientMarquee from './components/ClientMarquee';
 import ServiceRequestForm from './pages/request';
 import PrivacyPolicy from './pages/PrivacyPolicy';
@@ -24,6 +27,8 @@ import DeadDeckLogin from './pages/DeadDeckLogin';
 import DeadDeckAdmin from './pages/DeadDeckAdmin';
 import TroskiPrivacyPolicy from './pages/TroskiPrivacyPolicy';
 import TroskiSimulator from './pages/TroskiSimulator';
+const NewsArticleRoute = () => { const { slug } = useParams(); return <NewsArticle slug={slug} />; };
+
 const CookieCard = () => {
   const [isCookieAccepted, setIsCookieAccepted] = useState(localStorage.getItem('cookieAccepted') === 'true');
   const [showCookie, setShowCookie] = useState(false);
@@ -315,6 +320,8 @@ function App() {
         <Route path="/about-company" element={<AboutCompany />} />
         <Route path="/ag-manual/privacy-policy" element={<AgManualPrivacyPolicy />} />
         <Route path="/veltoq/privacy-policy" element={<VeltoqPrivacyPolicy />} />
+        <Route path="/news" element={<News />} />
+        <Route path="/news/:slug" element={<NewsArticleRoute />} />
         <Route path="/troski-simulator" element={<><TroskiSimulator /><Footer /></>} />
         <Route path="/troski-simulator/privacy-policy" element={<TroskiPrivacyPolicy />} />
         <Route path="/deaddeck/privacy-policy" element={<DeadDeckPrivacyPolicy />} />

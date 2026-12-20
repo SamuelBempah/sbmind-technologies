@@ -21,6 +21,12 @@ const Footer = () => {
             Troski Simulator
           </a>
           <a
+            href="/news"
+            className="text-sm font-light hover:underline text-center md:text-right"
+          >
+            News
+          </a>
+          <a
             href="/about-company"
             className="text-sm font-light hover:underline text-center md:text-right"
           >
