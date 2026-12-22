@@ -10,6 +10,44 @@ export const NEWS_DESCRIPTION =
 
 export const ARTICLES = [
   {
+    slug: 'troski-simulator-now-available-in-namibia',
+    title: 'Troski Simulator is now available in Namibia',
+    headline: 'Troski Simulator is now available in Namibia, and here is the release radar',
+    description:
+      'Troski Simulator is now on Google Play in Namibia. South Africa follows on 25 December, the USA on 31 December, Ghana on 1 January 2027 and everyone else on 2 January.',
+    category: 'Releases',
+    tags: ['Troski Simulator', 'Namibia', 'Release radar', 'Google Play', 'Android game', 'Ghana', 'South Africa', 'SBMind Interactive'],
+    published: '2026-12-22',
+    modified: '2026-12-22',
+    author: 'SBMind Technologies',
+    image: { src: '/news/troski-namibia-release-radar.webp', jpg: '/news/troski-namibia-release-radar.jpg', og: '/news/troski-namibia-release-radar-og.jpg', w: 1080, h: 1350,
+      alt: 'Troski Simulator release flyer: now available in Namibia, then South Africa on 25 December, USA on 31 December, Ghana on 1 January 2027 and worldwide on 2 January 2027' },
+    related: [
+      { href: 'https://play.google.com/store/apps/details?id=com.SBMindTechnologies.TroskiSimulator', label: 'Get Troski Simulator on Google Play' },
+      { href: '/troski-simulator', label: 'Troski Simulator: trailer, screenshots and 4K wallpapers' },
+    ],
+    faq: [
+      { q: 'Can I download Troski Simulator now?', a: 'Yes, if you are in Namibia. It is on Google Play for Android. Other countries follow on the dates in the release radar.' },
+      { q: 'When does Troski Simulator come out in Ghana?', a: 'Ghana is scheduled for Friday 1 January 2027 at 8:00 AM GMT.' },
+      { q: 'When is the worldwide release?', a: 'Saturday 2 January 2027 at 10:00 AM GMT.' },
+    ],
+    body: [
+      { t: 'p', x: 'Troski Simulator is out. From today, Tuesday 22 December 2026, players in Namibia can download it from Google Play on Android. Namibia is where the game was first shown at our reveal expo, and it is the first country to drive it.' },
+      { t: 'p', x: 'You take the wheel of a tro tro in Gold Coast City: load passengers, take their fares while your mate calls the destination, dodge the traffic, and put your earnings back into your van.' },
+      { t: 'h2', x: 'The release radar' },
+      { t: 'p', x: 'The rest of the world follows in stages. Each time below is local to the country.' },
+      { t: 'facts', rows: [
+        ['Namibia', 'Tuesday 22 December 2026, 12:00 PM CAT. Available now'],
+        ['South Africa', 'Friday 25 December 2026, 5:00 AM SAST'],
+        ['USA', 'Thursday 31 December 2026, 12:00 PM ET / 9:00 AM PT'],
+        ['Ghana', 'Friday 1 January 2027, 8:00 AM GMT'],
+        ['Worldwide', 'Saturday 2 January 2027, 10:00 AM GMT'],
+      ] },
+      { t: 'img', src: '/news/troski-namibia-release-radar.webp', alt: 'Troski Simulator release flyer: now available in Namibia, then South Africa on 25 December, USA on 31 December, Ghana on 1 January 2027 and worldwide on 2 January 2027', caption: 'The Troski Simulator release radar.', w: 1080, h: 1350 },
+      { t: 'p', x: 'If you are playing in Namibia, tell us what you think with a review on Google Play. If your country is still to come, the trailer, screenshots and free 4K wallpapers are waiting on the Troski Simulator page.' },
+    ],
+  },
+  {
     slug: 'troski-simulator-reveal-expo-namibia',
     title: 'Troski Simulator revealed at the SBMind Technologies expo in Namibia',
     headline: 'Troski Simulator is revealed at the SBMind Technologies expo in Namibia',
