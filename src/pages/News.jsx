@@ -30,10 +30,10 @@ const News = () => (
         <p className="mt-4 max-w-2xl text-lg text-slate-600">Events, releases and stories from SBMind Technologies and SBMind Interactive, the studio behind Troski Simulator.</p>
       </header>
 
-      <main className="mx-auto grid max-w-5xl gap-8 px-5 pb-20 md:grid-cols-2">
+      <main className="mx-auto grid max-w-5xl gap-8 px-5 pb-20">
         {ARTICLES.map((a, i) => (
-          <a key={a.slug} href={articlePath(a)} className={'group overflow-hidden rounded-2xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl ' + (i === 0 ? 'md:col-span-2 md:grid md:grid-cols-2' : '')}>
-            <img src={a.image.og} alt={a.image.alt} width="1200" height="630" loading={i === 0 ? 'eager' : 'lazy'} className="h-full w-full object-cover" />
+          <a key={a.slug} href={articlePath(a)} className="group overflow-hidden rounded-2xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl md:grid md:grid-cols-2">
+            <img src={a.image.og} alt={a.image.alt} width="1200" height="630" loading={i === 0 ? 'eager' : 'lazy'} className="aspect-[1200/630] w-full object-cover md:aspect-auto md:h-full" />
             <div className="p-6 md:p-8">
               <p className="text-xs font-medium uppercase tracking-widest text-[#5542ff]">{a.category} · <time dateTime={a.published}>{fmtDate(a.published)}</time></p>
               <h2 className="mt-2 text-2xl font-bold leading-snug group-hover:text-[#5542ff]">{a.title}</h2>
