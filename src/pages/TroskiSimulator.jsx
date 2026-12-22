@@ -137,6 +137,7 @@ export default function TroskiSimulator() {
           <p className="ts-tagline">Load the passengers. Beat the checkpoints. <em>Own the roads of Gold Coast City.</em></p>
           <div className="ts-cta">
             <a className="ts-btn ts-gold" href="#trailer">WATCH THE TRAILER</a>
+            <a className="ts-btn ts-ghost" href="#gameplay">SEE GAMEPLAY</a>
             <a className="ts-btn ts-ghost" href="#modes">SHIFT MODES</a>
             <a className="ts-btn ts-ghost" href="#wallpapers">GET 4K WALLPAPERS</a>
           </div>
@@ -170,6 +171,16 @@ export default function TroskiSimulator() {
             <video controls playsInline preload="none" poster={`${ASSET}/media/trailer-poster.jpg`} width="1280" height="720">
               <source src="/videos/troski-simulator-trailer.mp4" type="video/mp4" />
               Your browser cannot play this video. <a href="/videos/troski-simulator-trailer.mp4">Download the trailer</a>.
+            </video>
+          </div>
+          <header className="ts-head ts-gap" id="gameplay">
+            <h2>Real <span className="ts-hl">gameplay</span></h2>
+            <p className="ts-lead">Fifty-five seconds recorded on an Android phone: checkpoints, the washing bay, passengers, MoMo, a police escort and the highway.</p>
+          </header>
+          <div className="ts-frame">
+            <video controls playsInline preload="none" poster={`${ASSET}/media/gameplay-poster.jpg`} width="1280" height="720">
+              <source src="/videos/troski-simulator-gameplay.mp4" type="video/mp4" />
+              Your browser cannot play this video. <a href="/videos/troski-simulator-gameplay.mp4">Download the gameplay video</a>.
             </video>
           </div>
           <header className="ts-head ts-gap" id="brochure">

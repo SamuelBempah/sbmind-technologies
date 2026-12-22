@@ -45,7 +45,7 @@ html = html.replace('</head>', `    ${head}\n  </head>`);
 const body = `<div id="root"><main style="max-width:860px;margin:0 auto;padding:96px 20px;font-family:system-ui,sans-serif;color:#222">
 <h1>Troski Simulator: tro tro driving game set in Gold Coast City, Ghana</h1>
 <p>${esc(DESCRIPTION)}</p>
-<p><a href="${PAGE_PATH}#trailer">Watch the trailer</a> · <a href="${PAGE_PATH}#wallpapers">Get 4K wallpapers</a> · <a href="${PAGE_PATH}/privacy-policy">Privacy policy</a> · <a href="/">SBMind Technologies</a></p>
+<p><a href="${PAGE_PATH}#trailer">Watch the trailer</a> · <a href="${PAGE_PATH}#gameplay">See real gameplay</a> · <a href="${PAGE_PATH}#wallpapers">Get 4K wallpapers</a> · <a href="${PAGE_PATH}/privacy-policy">Privacy policy</a> · <a href="/">SBMind Technologies</a></p>
 <img src="${A}/media/troski-simulator-key-art-1024.webp" alt="${esc(OG_ALT)}" width="1024" height="500">
 <h2>What is Troski Simulator?</h2>
 <p>Troski Simulator is an open-world tro tro (troski) driving game for Android, made in Ghana by SBMind Interactive. You drive a Ghanaian minibus through Gold Coast City, pick up passengers, haul cargo, pay fines at police checkpoints, buy and upgrade vans and work your way up the career ladder.</p>
@@ -119,6 +119,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${images}
     <image:image><image:loc>${A}/media/troski-simulator-brochure.jpg</image:loc><image:title>Visit Gold Coast City brochure</image:title></image:image>
     <video:video><video:thumbnail_loc>${A}/media/trailer-poster.jpg</video:thumbnail_loc><video:title>Troski Simulator official trailer</video:title><video:description>Official Troski Simulator trailer: the tro tro driving game set in Gold Coast City, Ghana, coming to Android on 1 January 2027.</video:description><video:content_loc>https://www.sbmindtechnologies.com/videos/troski-simulator-trailer.mp4</video:content_loc><video:duration>40</video:duration></video:video>
+    <video:video><video:thumbnail_loc>${A}/media/gameplay-poster.jpg</video:thumbnail_loc><video:title>Troski Simulator gameplay showcase</video:title><video:description>Real Troski Simulator gameplay recorded on an Android phone: first-person driving, police checkpoints, roadside traders, the washing bay, passengers, the MoMo phone, a police escort and the highway.</video:description><video:content_loc>https://www.sbmindtechnologies.com/videos/troski-simulator-gameplay.mp4</video:content_loc><video:duration>55</video:duration></video:video>
   </url>
 ${plain.map((p) => `  <url><loc>https://www.sbmindtechnologies.com${p === '/' ? '/' : p}</loc><lastmod>${today}</lastmod><priority>${p === '/' ? '1.0' : '0.5'}</priority></url>`).join('\n')}
 </urlset>

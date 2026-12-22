@@ -39,6 +39,7 @@ const org = { '@type': 'Organization', '@id': SITE + '/#organization', name: 'SB
 export function jsonLd() {
   const gameId = PAGE_URL + '#game';
   const trailerId = PAGE_URL + '#trailer';
+  const gameplayId = PAGE_URL + '#gameplay';
   const shotUrl = (s) => `${A}/downloads/troski-simulator-${s.id}-4k.jpg`;
   return {
     '@context': 'https://schema.org',
@@ -79,6 +80,7 @@ export function jsonLd() {
         publisher: { '@id': org['@id'] },
         author: { '@id': org['@id'] },
         trailer: { '@id': trailerId },
+        video: { '@id': gameplayId },
       },
       {
         '@type': 'VideoObject',
@@ -90,6 +92,16 @@ export function jsonLd() {
         uploadDate: '2026-12-10T00:00:00+00:00',
         duration: 'PT40S',
         contentUrl: SITE + '/videos/troski-simulator-trailer.mp4',
+      },
+      {
+        '@type': 'VideoObject',
+        '@id': gameplayId,
+        name: 'Troski Simulator gameplay showcase',
+        description: 'Real Troski Simulator gameplay recorded on an Android phone: first-person driving, police checkpoints, roadside traders, the washing bay, passengers, the MoMo phone, a police escort and the highway.',
+        thumbnailUrl: [A + '/media/gameplay-poster.jpg'],
+        uploadDate: '2026-12-22T00:00:00+00:00',
+        duration: 'PT55S',
+        contentUrl: SITE + '/videos/troski-simulator-gameplay.mp4',
       },
       {
         '@type': 'ImageGallery',
