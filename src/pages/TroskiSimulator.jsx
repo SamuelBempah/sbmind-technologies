@@ -133,7 +133,7 @@ export default function TroskiSimulator() {
             <img src={`${ASSET}/img/logo.svg`} alt="" width="870" height="520" />
             <span className="ts-sr">Troski Simulator: tro tro driving game set in Gold Coast City, Ghana</span>
           </h1>
-          <p className="ts-release">Coming to Android <b>1 January 2027</b></p>
+          <p className="ts-release">Release delayed. <a href="/news/troski-simulator-release-delayed">Read the notice</a></p>
           <p className="ts-tagline">Load the passengers. Beat the checkpoints. <em>Own the roads of Gold Coast City.</em></p>
           <div className="ts-cta">
             <a className="ts-btn ts-gold" href="#trailer">WATCH THE TRAILER</a>
@@ -163,7 +163,7 @@ export default function TroskiSimulator() {
             />
           </a>
           <header className="ts-head">
-            <p className="ts-eyebrow">Out 1 January 2027 on Android</p>
+            <p className="ts-eyebrow">Coming to Android</p>
             <h2 id="ts-tr">Watch the <span className="ts-hl">trailer</span></h2>
             <p className="ts-lead">Forty seconds on the roads of Gold Coast City, captured from the game.</p>
           </header>
@@ -311,7 +311,7 @@ export default function TroskiSimulator() {
         <div className="ts-wrap ts-cta-panel">
           <p className="ts-eyebrow">Final level</p>
           <h2>The shift is <span className="ts-hl">about to start</span></h2>
-          <p className="ts-lead">Troski Simulator by SBMind Interactive is coming to Android on 1 January 2027. Follow SBMind Technologies for news before you take the wheel.</p>
+          <p className="ts-lead">Troski Simulator by SBMind Interactive is coming to Android. A new release date is still to be announced. Follow SBMind Technologies for news before you take the wheel.</p>
           <div className="ts-cta ts-center">
             <a className="ts-btn ts-gold" href="/">SBMIND TECHNOLOGIES</a>
             <a className="ts-btn ts-ghost" href="#wallpapers">BACK TO WALLPAPERS</a>
