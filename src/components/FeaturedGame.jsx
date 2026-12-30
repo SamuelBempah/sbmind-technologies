@@ -35,7 +35,7 @@ const FeaturedGame = () => {
               Pick up passengers, haul cargo, beat the checkpoints and own the road. Made by SBMind Interactive.
             </p>
             <p className="font-general text-sm font-semibold uppercase text-yellow-300">
-              Releasing on Android 1 January 2027
+              Release delayed, new date to be announced
             </p>
             <ul className="flex flex-wrap gap-2 text-xs text-blue-50/90">
               <li className="rounded-full border border-white/15 px-3 py-1">Open world</li>
