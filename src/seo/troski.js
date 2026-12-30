@@ -8,7 +8,7 @@ export const A = SITE + '/troski-assets';
 
 export const TITLE = 'Troski Simulator | Gold Coast City Tro Tro Driving Game for Android';
 export const DESCRIPTION =
-  'Troski Simulator is an open-world tro tro driving game set in Gold Coast City, Ghana. Coming to Android on 1 January 2027. Watch the trailer and download free 4K wallpapers.';
+  'Troski Simulator is an open-world tro tro driving game set in Gold Coast City, Ghana. Ghana and worldwide release delayed. Watch the trailer and download free 4K wallpapers.';
 export const KEYWORDS =
   'Troski Simulator, tro tro game, troski game, Ghana game, Gold Coast City, driving simulator, Android game, 4K wallpapers, SBMind Interactive';
 export const OG_IMAGE = A + '/img/og-v3.jpg';
@@ -18,7 +18,7 @@ export const OG_ALT =
 export const FAQ = [
   {
     q: 'When is Troski Simulator coming out?',
-    a: 'Troski Simulator is releasing on Android on 1 January 2027. This page has the trailer and free 4K screenshots and wallpapers of the game.',
+    a: 'The release in Ghana and worldwide is delayed, with a new date to be announced. It will still be available in Namibia and South Africa. This page has the trailer and free 4K screenshots and wallpapers of the game.',
   },
   {
     q: 'Where is the game set?',
@@ -74,7 +74,6 @@ export function jsonLd() {
         operatingSystem: 'Android',
         inLanguage: 'en',
         keywords: 'tro tro, Ghana, Gold Coast City, driving game, simulator',
-        datePublished: '2027-01-01',
         image: [A + '/media/troski-simulator-key-art.jpg', OG_IMAGE, A + '/media/trailer-poster.jpg', A + '/media/troski-simulator-brochure.jpg'],
         screenshot: shots.map(shotUrl),
         publisher: { '@id': org['@id'] },
@@ -87,7 +86,7 @@ export function jsonLd() {
         '@id': trailerId,
         name: 'Troski Simulator official trailer',
         description:
-          'Official Troski Simulator trailer: the tro tro driving game set in Gold Coast City, Ghana, coming to Android on 1 January 2027.',
+          'Official Troski Simulator trailer: the tro tro driving game set in Gold Coast City, Ghana, for Android.',
         thumbnailUrl: [A + '/media/trailer-poster.jpg'],
         uploadDate: '2026-12-10T00:00:00+00:00',
         duration: 'PT40S',
